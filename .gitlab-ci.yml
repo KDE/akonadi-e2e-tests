@@ -133,3 +133,5 @@ e2e_tests:
     - ksecretd >/tmp/ksecretd.log 2>&1 &
     - kwalletd6 >/tmp/kwallet.log 2>&1 &
     - make test
+  after_script:
+    - cat /tmp/kwallet.log
