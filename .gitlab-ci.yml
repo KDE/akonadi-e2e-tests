@@ -130,5 +130,6 @@ e2e_tests:
     - Xvfb -ac :90 >/tmp/xvfb.log 2>&1 &
     - eval "$(dbus-launch --sh-syntax)"
     # We have to launch the kwallet daemon manually, otherwise it won't register the wallet we injected in time for the tests
+    - ksecretd >/tmp/ksecretd.log 2>&1 &
     - kwalletd6 >/tmp/kwallet.log 2>&1 &
     - make test
