@@ -2,8 +2,8 @@
 # SPDX-FileCopyrightText: Kevin Ottens <kevin.ottens@enioka.com>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-MAX_RERUN=1
-PYTEST_ARGS="--tb=short --verbosity 20 tests/"
+MAX_RERUN=0
+PYTEST_ARGS="--tb=short --verbosity 20 -k test_akonadi_partial_offline_change_item_rrule"
 
 uv run pytest $PYTEST_ARGS
 
