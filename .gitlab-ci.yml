@@ -99,7 +99,7 @@ e2e_tests:
     - .ci_linux_base
     - .suse_tumbleweed_qt6stable
   tags:
-    - LargeVM
+    # - LargeVM
     - amd64
   stage: test
   rules:
