@@ -10,6 +10,9 @@ from PySide6.QtGui import QColor  # type: ignore
 
 fake = Faker()
 
+# Events from BaseEventFactory start at most this many days ahead
+MAX_DTSTART_DAYS = 30
+
 
 def generate_byday_value() -> list[str]:
     days = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]
@@ -43,7 +46,11 @@ class RruleProvider(BaseProvider):
             "FREQ": fake.random_element(["HOURLY", "DAILY", "WEEKLY", "MONTHLY", "YEARLY"]),
             "INTERVAL": fake.random_int(min=2, max=30),
             "COUNT": fake.random_int(min=2, max=30),
-            "UNTIL": fake.future_datetime().replace(tzinfo=UTC, microsecond=0),
+            # Servers reject UNTIL < DTSTART. The 2 extra days cover the time between
+            # making the rrules (at test collection) and the events
+            "UNTIL": fake.date_time_between(
+                start_date=f"+{MAX_DTSTART_DAYS + 2}d", end_date="+90d", tzinfo=UTC
+            ).replace(microsecond=0),
             # MO, being the default value for WKST, is automatically removed from the rrule by the DAV servers
             # To avoid unecessary rrule comparison problems, we remove MO from the list of possible WKST values
             "WKST": fake.random_element(["SU", "TU", "WE", "TH", "FR", "SA"]),

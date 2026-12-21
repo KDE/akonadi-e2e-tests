@@ -17,7 +17,7 @@ from PySide6.QtGui import QColor  # type: ignore
 
 from src.akonadi.dav_resource import DAVResource
 from src.akonadi.utils import AkonadiUtils
-from src.factories.providers import QColorProvider, RruleProvider
+from src.factories.providers import MAX_DTSTART_DAYS, QColorProvider, RruleProvider
 
 fake = Faker()
 fake.add_provider(QColorProvider)
@@ -74,7 +74,7 @@ class BaseEventFactory(factory.Factory):
     description = factory.Faker("paragraph")
     location = factory.Faker("city")
 
-    dtstart = factory.Faker("future_datetime")
+    dtstart = factory.Faker("future_datetime", end_date=f"+{MAX_DTSTART_DAYS}d")
     duration_hours = factory.Faker("random_int", min=1, max=8)
     use_dtend = factory.Faker("boolean")
     use_rrule = False
